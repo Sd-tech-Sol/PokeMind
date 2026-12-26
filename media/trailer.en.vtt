@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.560
+PokeMind is a companion for Pokémon T C G Live, on Windows. Your battles, decks and cards stay on your PC.
+
+00:00:08.460 --> 00:00:15.145
+Import your battle logs, and the Overview shows how your season is going: wins, losses, and the opponents that cost you the most.
+
+00:00:17.860 --> 00:00:22.688
+In Battles, pick an opponent to see your record against it, then open a game to read its timeline.
+
+00:00:25.860 --> 00:00:34.169
+Deck Lab keeps your decks. Compare them, see public win rates by archetype, and export a sixty card list for T C G Live.
+
+00:00:36.193 --> 00:00:44.256
+Then ask the coach. It runs on the engine you choose: Codex, Claude Code, or a local Ollama model. The answer here is a demo.
+
+00:00:48.860 --> 00:00:54.640
+No account, no telemetry, and no bot: PokeMind never plays for you and never talks to the game.
+
+00:00:55.540 --> 00:00:59.158
+PokeMind. Free and open source, on GitHub.
+

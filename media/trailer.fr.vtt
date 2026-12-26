@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.560
+PokeMind est un compagnon pour Pokémon JCC Live, sous Windows. Tes combats, tes decks et tes cartes restent sur ton PC.
+
+00:00:08.460 --> 00:00:15.145
+Importe tes journaux de combat, et la vue d'ensemble montre où en est ta saison : victoires, défaites, et les adversaires qui te coûtent le plus.
+
+00:00:17.860 --> 00:00:22.688
+Dans Combats, choisis un adversaire pour voir ton bilan contre lui, puis ouvre une partie pour lire sa chronologie.
+
+00:00:25.860 --> 00:00:34.169
+Le Deck Lab garde tes decks. Compare-les, vois les taux de victoire publics par archétype, et exporte une liste de soixante cartes pour JCC Live.
+
+00:00:36.193 --> 00:00:44.256
+Puis pose ta question au coach. Il fonctionne avec le moteur que tu choisis : Codex, Claude Code ou un modèle Ollama local. La réponse montrée ici est une démo.
+
+00:00:48.860 --> 00:00:54.640
+Pas de compte, pas de télémétrie, pas de robot : PokeMind ne joue jamais à ta place et ne parle jamais au jeu.
+
+00:00:55.540 --> 00:00:59.158
+PokeMind. Libre et gratuit, sur GitHub.
+
