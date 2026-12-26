@@ -1,8 +1,51 @@
-<p align="center"><img src="docs/assets/pokemind-logo.png" width="120" alt="PokeMind logo"></p>
+<div align="center">
+
+<img src="docs/assets/pokemind-logo.png" width="104" alt="PokeMind logo">
 
 # PokeMind
 
-*Read this in [French / en français](README.fr.md).*
+### Every battle remembered. Every deck in one place.
+
+PokeMind reads your Pokémon TCG Live battle logs, keeps your decks and an offline card binder,
+and lets you review it all with a coach running on Codex, Claude Code or a local Ollama model.
+Everything is stored on your PC.
+
+[![Download](https://img.shields.io/github/v/release/Sd-tech-Sol/PokeMind?include_prereleases&label=Download&style=for-the-badge&color=3b82f6&logo=windows)](https://github.com/Sd-tech-Sol/PokeMind/releases/latest)
+[![Website](https://img.shields.io/badge/Website-videos_%26_guides-facc15?style=for-the-badge&logo=googlechrome&logoColor=black)](https://sd-tech-sol.github.io/PokeMind/)
+[![Trailer](https://img.shields.io/badge/Trailer-1:00-e11d48?style=for-the-badge&logo=youtube&logoColor=white)](https://sd-tech-sol.github.io/PokeMind/#videos)
+
+![Windows 10 · 11](https://img.shields.io/badge/Windows-10_·_11-0078d4)
+![Python 3.11+ · PySide6](https://img.shields.io/badge/Python_3.11+_·_PySide6-3776ab?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6.svg)](LICENSE)
+![English · Français](https://img.shields.io/badge/EN_·_FR-555)
+
+<img src="docs/images/decklab-preview.webp" alt="The real PokeMind window with invented data: the Deck Lab gallery of 60 invented cards, then the text list and the ranking tabs" width="100%">
+
+[Website](https://sd-tech-sol.github.io/PokeMind/) ·
+[Videos](https://sd-tech-sol.github.io/PokeMind/#videos) ·
+[Download](#download) ·
+[Under the hood](#under-the-hood) ·
+**English** · [Français](README.fr.md)
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>⚔️ Battle history</b><br>Opponents ranked by losses, and every game shown as a timeline of knockouts and prizes.</td>
+<td width="33%" valign="top"><b>🃏 Deck Lab</b><br>Save and compare decks, see public BO1 win rates by archetype, export a 60-card list for TCG Live.</td>
+<td width="33%" valign="top"><b>🤖 Your coach, your engine</b><br>Codex CLI, Claude Code or a local Ollama model. Cloud sending can be turned off at any time.</td>
+</tr>
+<tr>
+<td valign="top"><b>📖 Offline card binder</b><br>French and English card texts, printings and dated legality, from the public TCGdex catalogue.</td>
+<td valign="top"><b>🧠 It learns, carefully</b><br>Observations keep their sample sizes and hypotheses are revised; nothing is guessed when it is not known.</td>
+<td valign="top"><b>🛡️ Fair play</b><br>No overlay, no bot, no click automation: it never plays for you and never talks to the game client.</td>
+</tr>
+</table>
+
+**New here?** Watch the [one-minute trailer and three short guides](https://sd-tech-sol.github.io/PokeMind/#videos)
+(English voice, English and French subtitles), filmed in the real PokeMind window with invented games, decks and cards.
+
+---
 
 **PokeMind is a Pokémon TCG Live companion for Windows.** It remembers your battles, decks and cards on
 your PC, and lets you review them with an AI coach.
@@ -78,6 +121,28 @@ English. Change it at any time in **Settings → General**; your choice is remem
 | Deck Lab statistics | Public figures by **archetype**, not for your exact 60 cards. At most one collection a day of one recent online tournament (Limitless), so samples are small and not worldwide figures; below the thresholds no percentage is shown. |
 | Real-world use | Used by one person; tests run on invented data only. |
 | Name | **PokeMind** is an unofficial fan project name; no trademark search was made. |
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    L["TCG Live battle logs<br/>pasted or dropped"] --> P["Log reader<br/>games, turns, knockouts, prizes"]
+    P --> M["Local memory<br/>%LOCALAPPDATA%\PokeMind"]
+    C["Public TCGdex catalogue<br/>cards FR/EN"] --> M
+    S["Limitless public results<br/>at most once a day"] --> M
+    M --> U["PySide6 window<br/>Overview · Battles · Deck Lab · Learning"]
+    M --> K["Coach context<br/>no raw log, no name, no path"]
+    K --> E["Your engine<br/>Codex CLI · Claude Code · Ollama"]
+```
+
+| Part | What it does | Built with |
+|---|---|---|
+| Desktop app | Pages, charts, Deck Lab gallery, coach panel, light and dark themes | Python 3.11+, PySide6 (Qt) |
+| Memory | Battles, decks, observations and revised hypotheses, kept on the PC | SQLite, JSON |
+| Cards | Offline binder with French and English texts, printings and dated legality | Public TCGdex catalogue |
+| Coach | Local memory first; cloud engines only when sending is allowed | Codex CLI, Claude Code, Ollama |
+| Release | Installer for the current account, scanned for build-machine paths | PyInstaller, Inno Setup |
+| Checks | Close to 2,000 automated tests on invented data, run in an isolated copy | pytest |
 
 ## Security and privacy
 

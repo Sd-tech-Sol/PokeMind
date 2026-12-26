@@ -1,8 +1,51 @@
-<p align="center"><img src="docs/assets/pokemind-logo.png" width="120" alt="Logo de PokeMind"></p>
+<div align="center">
+
+<img src="docs/assets/pokemind-logo.png" width="104" alt="Logo de PokeMind">
 
 # PokeMind
 
-*Lire en [anglais / in English](README.md).*
+### Chaque combat retenu. Chaque deck au même endroit.
+
+PokeMind lit tes journaux de combat Pokémon TCG Live, garde tes decks et un classeur de cartes hors ligne,
+et te laisse revoir le tout avec un coach qui fonctionne avec Codex, Claude Code ou un modèle Ollama local.
+Tout est stocké sur ton PC.
+
+[![Télécharger](https://img.shields.io/github/v/release/Sd-tech-Sol/PokeMind?include_prereleases&label=Télécharger&style=for-the-badge&color=3b82f6&logo=windows)](https://github.com/Sd-tech-Sol/PokeMind/releases/latest)
+[![Site web](https://img.shields.io/badge/Site_web-videos_%26_guides-facc15?style=for-the-badge&logo=googlechrome&logoColor=black)](https://sd-tech-sol.github.io/PokeMind/)
+[![Bande-annonce](https://img.shields.io/badge/Bande--annonce-1:00-e11d48?style=for-the-badge&logo=youtube&logoColor=white)](https://sd-tech-sol.github.io/PokeMind/#videos)
+
+![Windows 10 · 11](https://img.shields.io/badge/Windows-10_·_11-0078d4)
+![Python 3.11+ · PySide6](https://img.shields.io/badge/Python_3.11+_·_PySide6-3776ab?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6.svg)](LICENSE)
+![English · Français](https://img.shields.io/badge/EN_·_FR-555)
+
+<img src="docs/images/decklab-preview.webp" alt="La vraie fenêtre de PokeMind avec des données inventées : la galerie du Deck Lab avec 60 cartes inventées, puis les onglets Liste texte et Classement" width="100%">
+
+[Site web](https://sd-tech-sol.github.io/PokeMind/) ·
+[Vidéos](https://sd-tech-sol.github.io/PokeMind/#videos) ·
+[Télécharger](#téléchargement) ·
+[Sous le capot](#sous-le-capot) ·
+[English](README.md) · **Français**
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top"><b>⚔️ Historique des combats</b><br>Les adversaires classés par défaites, et chaque partie affichée comme une chronologie de K.O. et de récompenses.</td>
+<td width="33%" valign="top"><b>🃏 Deck Lab</b><br>Garde et compare tes decks, vois les taux de victoire publics BO1 par archétype, exporte une liste de 60 cartes pour TCG Live.</td>
+<td width="33%" valign="top"><b>🤖 Ton coach, ton moteur</b><br>Codex CLI, Claude Code ou un modèle Ollama local. L'envoi en nuage se désactive n'importe quand.</td>
+</tr>
+<tr>
+<td valign="top"><b>📖 Classeur hors ligne</b><br>Textes des cartes en français et en anglais, impressions et légalité datée, depuis le catalogue public TCGdex.</td>
+<td valign="top"><b>🧠 Il apprend, prudemment</b><br>Les observations gardent la taille de leur échantillon et les hypothèses sont révisées; rien n'est deviné quand ce n'est pas connu.</td>
+<td valign="top"><b>🛡️ Franc-jeu</b><br>Pas de surimpression, pas de robot, pas de clics automatiques : il ne joue jamais à ta place et ne parle jamais au client du jeu.</td>
+</tr>
+</table>
+
+**Nouveau ici?** Regarde la [bande-annonce d'une minute et trois courts guides](https://sd-tech-sol.github.io/PokeMind/#videos)
+(voix anglaise, sous-titres français et anglais), filmés dans la vraie fenêtre de PokeMind avec des parties, des decks et des cartes inventés.
+
+---
 
 **PokeMind est un compagnon Pokémon TCG Live pour Windows.** Il garde en mémoire tes combats, tes decks et
 tes cartes sur ton PC, et te permet de les revoir avec un coach IA.
@@ -81,6 +124,28 @@ langue donne l'anglais. Change-la quand tu veux dans **Réglages → Général**
 | Statistiques du Deck Lab | Chiffres publics par **archétype**, pas pour tes 60 cartes exactes. Au plus une collecte par jour d'un tournoi en ligne récent (Limitless) : petits échantillons, pas des chiffres mondiaux; sous les seuils, aucun pourcentage. |
 | Usage réel | Utilisé par une seule personne; les tests tournent sur des données inventées seulement. |
 | Nom | **PokeMind** est un nom de projet de fans non officiel; aucune recherche de marque n'a été faite. |
+
+## Sous le capot
+
+```mermaid
+flowchart LR
+    L["Journaux de combat TCG Live<br/>collés ou déposés"] --> P["Lecteur de journaux<br/>parties, tours, K.O., récompenses"]
+    P --> M["Mémoire locale<br/>%LOCALAPPDATA%\PokeMind"]
+    C["Catalogue public TCGdex<br/>cartes FR/EN"] --> M
+    S["Résultats publics Limitless<br/>au plus une fois par jour"] --> M
+    M --> U["Fenêtre PySide6<br/>Vue d'ensemble · Combats · Deck Lab · Apprentissage"]
+    M --> K["Contexte du coach<br/>aucun journal brut, nom ou chemin"]
+    K --> E["Ton moteur<br/>Codex CLI · Claude Code · Ollama"]
+```
+
+| Partie | Ce qu'elle fait | Technologies |
+|---|---|---|
+| Appli de bureau | Pages, graphiques, galerie du Deck Lab, panneau du coach, thèmes clair et sombre | Python 3.11+, PySide6 (Qt) |
+| Mémoire | Combats, decks, observations et hypothèses révisées, gardés sur le PC | SQLite, JSON |
+| Cartes | Classeur hors ligne avec textes français et anglais, impressions et légalité datée | Catalogue public TCGdex |
+| Coach | Mémoire locale d'abord; moteurs en nuage seulement si l'envoi est permis | Codex CLI, Claude Code, Ollama |
+| Version | Installateur pour le compte courant, analysé pour y chercher des chemins de la machine de compilation | PyInstaller, Inno Setup |
+| Contrôles | Près de 2 000 tests automatiques sur des données inventées, lancés dans une copie isolée | pytest |
 
 ## Sécurité et confidentialité
 
